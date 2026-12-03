@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0f0e" />
+  <title>WOD BOX | Biblioteca de Treinos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO FIXO -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo" onclick="voltarParaLista()">
+        <span class="logo-icon">⚡</span>
+        <h1>WOD <span>BOX</span></h1>
+      </div>
+      <span class="badge-total" id="contador-wods">0 treinos</span>
+    </div>
+  </header>
+
+  <!-- TELA 1: LISTA E PESQUISA DE TREINOS -->
+  <main id="tela-lista" class="container">
+    <!-- Barra de Pesquisa -->
+    <section class="search-section">
+      <input 
+        type="text" 
+        id="campo-busca" 
+        placeholder="🔍 Buscar WOD, exercício (ex: Snatch, Lombar, Selva)..." 
+        autocomplete="off"
+      />
+    </section>
+
+    <!-- Filtros de Categoria -->
+    <section class="categorias-section">
+      <div class="categorias-scroll" id="lista-categorias">
+        <button class="cat-btn active" data-categoria="TODOS">Todos</button>
+        <button class="cat-btn" data-categoria="CrossFit">CrossFit</button>
+        <button class="cat-btn" data-categoria="HYROX">HYROX</button>
+        <button class="cat-btn" data-categoria="AMRAP">AMRAP</button>
+        <button class="cat-btn" data-categoria="EMOM">EMOM</button>
+        <button class="cat-btn" data-categoria="FOR TIME">FOR TIME</button>
+        <button class="cat-btn" data-categoria="Treinos em dupla">Treinos em dupla</button>
+        <button class="cat-btn" data-categoria="Força">Força</button>
+        <button class="cat-btn" data-categoria="LPO">LPO</button>
+        <button class="cat-btn" data-categoria="Lombar">Lombar</button>
+        <button class="cat-btn" data-categoria="Ginástica">Ginástica</button>
+        <button class="cat-btn" data-categoria="Cardio">Cardio</button>
+      </div>
+    </section>
+
+    <!-- Grid de Cards de WODs -->
+    <section id="grid-wods" class="wods-grid">
+      <!-- Preenchido automaticamente via JavaScript -->
+    </section>
+  </main>
+
+  <!-- TELA 2: DETALHES DO WOD + CRONÔMETRO -->
+  <main id="tela-detalhe" class="container hidden">
+    
+    <!-- Botão Voltar no Topo -->
+    <button class="btn btn-voltar" onclick="voltarParaLista()">
+      ⬅ VOLTAR À LISTA
+    </button>
+
+    <!-- PAINEL DO CRONÔMETRO FIXO/DESTACADO -->
+    <section class="timer-card">
+      <div class="timer-modes">
+        <button class="mode-btn active" data-mode="FORTIME" onclick="selecionarModoTimer('FORTIME')">FOR TIME (Crescente)</button>
+        <button class="mode-btn" data-mode="AMRAP" onclick="selecionarModoTimer('AMRAP')">AMRAP (Regressivo)</button>
+        <button class="mode-btn" data-mode="EMOM" onclick="selecionarModoTimer('EMOM')">EMOM (1 min)</button>
+        <button class="mode-btn" data-mode="TABATA" onclick="selecionarModoTimer('TABATA')">REGRESSIVO LIVRE</button>
+      </div>
+
+      <!-- Configuração rápida de minutos (para AMRAP / Regressivo / EMOM) -->
+      <div class="timer-config" id="timer-config-box">
+        <label for="input-minutos">Minutos:</label>
+        <input type="number" id="input-minutos" value="15" min="1" max="120" onchange="atualizarTempoConfigurado()" />
+        <span class="round-indicator" id="indicador-round">Round: 1</span>
+      </div>
+
+      <!-- Visor Gigante -->
+      <div class="timer-display" id="visor-tempo">00:00</div>
+      <div class="timer-status" id="status-timer">PRONTO PARA INICIAR</div>
+
+      <!-- Botões Grandes de Controle -->
+      <div class="timer-controls">
+        <button class="btn btn-start" id="btn-iniciar" onclick="iniciarTimer()">▶ INICIAR TREINO</button>
+        <button class="btn btn-pause" id="btn-pausar" onclick="pausarTimer()">⏸ PAUSAR</button>
+        <button class="btn btn-reset" id="btn-reiniciar" onclick="reiniciarTimer()">🔄 REINICIAR</button>
+      </div>
+
+      <!-- Botão Wake Lock (Manter Tela Ativa) -->
+      <div class="wakelock-box">
+        <button class="btn btn-wakelock" id="btn-wakelock" onclick="alternarWakeLock()">
+          🔆 MANTER TELA ATIVA: DESATIVADO
+        </button>
+        <p class="wakelock-aviso" id="aviso-wakelock"></p>
+      </div>
+    </section>
+
+    <!-- FICHA COMPLETA DO TREINO -->
+    <article class="wod-ficha" id="ficha-conteudo">
+      <!-- Preenchido dinamicamente ao abrir um WOD -->
+    </article>
+
+    <!-- Botão Voltar no Rodapé -->
+    <button class="btn btn-voltar" style="margin-top: 24px;" onclick="voltarParaLista()">
+      ⬅ VOLTAR À LISTA
+    </button>
+
+  </main>
+
+  <!-- Ordem obrigatória: primeiro os dados (treinos.js), depois a lógica (script.js) -->
+  <script src="treinos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
