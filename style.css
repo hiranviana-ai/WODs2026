@@ -1,0 +1,464 @@
+/* VARIÁVEIS DE CORES E TAMANHOS */
+:root {
+  --bg-principal: #0b0d0c;
+  --bg-card: #151917;
+  --bg-card-hover: #1d2320;
+  --verde-neon: #22c55e;
+  --verde-escuro: #15803d;
+  --verde-brilho: rgba(34, 197, 94, 0.18);
+  --texto-branco: #f3f4f6;
+  --texto-cinza: #9ca3af;
+  --amarelo-alerta: #eab308;
+  --vermelho-reset: #ef4444;
+  --borda: #262c29;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-branco);
+  line-height: 1.5;
+  padding-bottom: 50px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* CABEÇALHO */
+.app-header {
+  background-color: #070808;
+  border-bottom: 2px solid var(--verde-neon);
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.logo h1 {
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo h1 span {
+  color: var(--verde-neon);
+}
+
+.badge-total {
+  background: var(--verde-brilho);
+  color: var(--verde-neon);
+  border: 1px solid var(--verde-neon);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* CONTAINER PRINCIPAL */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* CAMPO DE BUSCA */
+.search-section {
+  margin-bottom: 18px;
+}
+
+#campo-busca {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 1.1rem;
+  background-color: var(--bg-card);
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  color: var(--texto-branco);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#campo-busca:focus {
+  border-color: var(--verde-neon);
+}
+
+/* CATEGORIAS */
+.categorias-section {
+  margin-bottom: 22px;
+}
+
+.categorias-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.cat-btn {
+  background-color: var(--bg-card);
+  color: var(--texto-cinza);
+  border: 1px solid var(--borda);
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cat-btn.active,
+.cat-btn:hover {
+  background-color: var(--verde-neon);
+  color: #050505;
+  border-color: var(--verde-neon);
+}
+
+/* LISTA DE WODS */
+.wods-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .wods-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wod-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--verde-neon);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wod-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background-color: #222825;
+  color: var(--verde-neon);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.tag-tempo {
+  background-color: rgba(234, 179, 8, 0.15);
+  color: var(--amarelo-alerta);
+}
+
+.wod-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--texto-branco);
+}
+
+.wod-resumo {
+  color: var(--texto-cinza);
+  font-size: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-abrir {
+  width: 100%;
+  background-color: var(--verde-neon);
+  color: #050505;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-abrir:active {
+  transform: scale(0.98);
+}
+
+/* BOTÕES GERAIS GRANDES */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-voltar {
+  background-color: #222825;
+  color: var(--texto-branco);
+  border: 1px solid var(--borda);
+  margin-bottom: 18px;
+}
+
+/* PAINEL DO CRONÔMETRO */
+.timer-card {
+  background-color: #111513;
+  border: 2px solid var(--verde-neon);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.timer-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  background-color: var(--bg-card);
+  color: var(--texto-cinza);
+  border: 1px solid var(--borda);
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background-color: var(--verde-brilho);
+  color: var(--verde-neon);
+  border-color: var(--verde-neon);
+}
+
+.timer-config {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.timer-config input {
+  width: 75px;
+  padding: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  background-color: var(--bg-card);
+  color: var(--texto-branco);
+  border: 1px solid var(--verde-neon);
+  border-radius: 8px;
+}
+
+.round-indicator {
+  background-color: var(--verde-brilho);
+  color: var(--verde-neon);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.timer-display {
+  font-size: 4.5rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--verde-neon);
+  line-height: 1.1;
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+
+.timer-status {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto-cinza);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.timer-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 600px) {
+  .timer-controls {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.btn-start {
+  background-color: var(--verde-neon);
+  color: #050505;
+  font-size: 1.25rem;
+}
+
+.btn-pause {
+  background-color: var(--amarelo-alerta);
+  color: #050505;
+}
+
+.btn-reset {
+  background-color: #2b1717;
+  color: #fca5a5;
+  border: 1px solid var(--vermelho-reset);
+}
+
+/* WAKE LOCK */
+.wakelock-box {
+  border-top: 1px solid var(--borda);
+  padding-top: 14px;
+}
+
+.btn-wakelock {
+  background-color: #1c221f;
+  color: var(--texto-branco);
+  border: 1px solid var(--borda);
+  font-size: 1rem;
+}
+
+.btn-wakelock.ativo {
+  background-color: var(--verde-brilho);
+  color: var(--verde-neon);
+  border-color: var(--verde-neon);
+}
+
+.wakelock-aviso {
+  font-size: 0.9rem;
+  color: var(--amarelo-alerta);
+  margin-top: 8px;
+}
+
+/* FICHA DO WOD */
+.wod-ficha {
+  background-color: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.ficha-titulo {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--verde-neon);
+  margin: 12px 0;
+}
+
+.ficha-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background-color: #0e1110;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.info-item span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-cinza);
+}
+
+.info-item strong {
+  font-size: 1.15rem;
+  color: var(--texto-branco);
+}
+
+.ficha-bloco {
+  margin-bottom: 22px;
+}
+
+.ficha-bloco h3 {
+  font-size: 1.15rem;
+  color: var(--verde-neon);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.lista-exercicios {
+  list-style: none;
+}
+
+.lista-exercicios li {
+  font-size: 1.2rem;
+  padding: 10px 12px;
+  background-color: #101312;
+  border-left: 3px solid var(--verde-neon);
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+
+.box-cargas, .box-obs {
+  background-color: #101312;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: var(--texto-branco);
+}
+
+.wod-imagem-container {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.wod-imagem-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--borda);
+}
